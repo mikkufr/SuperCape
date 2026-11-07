@@ -9,12 +9,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
 public final class FlightController {
-    /** Ticks allowed between two space presses (creative uses 7). */
     private static final int DOUBLE_TAP_TICKS = 10;
-    /** Blocks per tick: 0.9 = 18 b/s, sprint 2.0 = 40 b/s. */
     private static final double CRUISE_SPEED = 0.9;
     private static final double SPRINT_SPEED = 2.0;
-    /** 0..1, how quickly you speed up / slow to a hover. */
     private static final double SMOOTHING = 0.15;
 
     private static int tick;
@@ -28,7 +25,6 @@ public final class FlightController {
         return player.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.RED_CAPE);
     }
 
-    /** True only on the tick where space was pressed twice quickly. */
     public static boolean doubleTapArmed() {
         return armed;
     }
@@ -36,7 +32,7 @@ public final class FlightController {
     public static void startTick(Minecraft mc) {
         tick++;
         armed = false;
-        boolean down = mc.player != null && mc.screen == null && mc.options.keyJump.isDown();
+        boolean down = mc.player != null && mc.options.keyJump.isDown();
         if (down && !wasDown) {
             if (tick - lastPress <= DOUBLE_TAP_TICKS) {
                 armed = true;
@@ -48,7 +44,6 @@ public final class FlightController {
         wasDown = down;
     }
 
-    /** Creative-style flight: W/S forward/back, A/D strafe, SPACE up, SHIFT down, CTRL boost, no input = hover. */
     public static void fly(LocalPlayer player) {
         Minecraft mc = Minecraft.getInstance();
         var o = mc.options;
