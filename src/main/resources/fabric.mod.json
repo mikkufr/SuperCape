@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "supercape",
+  "version": "${version}",
+  "name": "Super Cape",
+  "description": "A red cape that lets you fly like Superman. Double tap space in the air. Uses elytra animations, no rockets needed.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.example.supercape.SuperCape"],
+    "client": ["com.example.supercape.client.SuperCapeClient"]
+  },
+  "mixins": ["supercape.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "layers": {
+    "wings": [
+      { "texture": "supercape:red_cape", "use_player_texture": false }
+    ]
+  }
+}
